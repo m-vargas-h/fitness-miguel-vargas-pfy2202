@@ -38,6 +38,11 @@ export default defineConfig([
     languageOptions: { globals: { ...globals.browser, ...globals.jest } },
     rules: { 'react-refresh/only-export-components': 'off' },
   },
+  // Pruebas E2E (Cypress): habilita describe, it, cy, Cypress, etc. sin desactivar reglas
+  {
+    files: ['cypress/**/*.js'],
+    languageOptions: { globals: { ...globals.browser, ...globals.mocha, cy: 'readonly', Cypress: 'readonly', expect: 'readonly' } },
+  },
   // Configuración de Babel en CommonJS (Node)
   {
     files: ['babel.config.cjs'],
