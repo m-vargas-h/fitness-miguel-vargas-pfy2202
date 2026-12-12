@@ -1,0 +1,1 @@
+import{d as e,s as t}from"./index-9IX5jd0f.js";var n=t();function r({categoria:t}){let r=e[t]??`bg-gray-100 text-gray-800`;return(0,n.jsx)(`span`,{className:`inline-block rounded-full px-3 py-1 text-xs font-semibold ${r}`,children:t})}export{r as t};
