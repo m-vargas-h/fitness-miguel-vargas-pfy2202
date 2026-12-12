@@ -120,6 +120,32 @@ describe('Pulso Fit - Pruebas E2E con MSW', () => {
     cy.porTestId('contador-plan').should('not.exist')
   })
 
+  it('con dos entrenamientos en el plan, quitar uno mantiene el otro con sus sesiones y recalcula los totales', () => {
+    // Se agregan HIIT Tabata (20 min, 225 kcal) y Fuerza tren superior (45 min, 185 kcal)
+    cy.abrirEntrenamiento('hiit-tabata')
+    cy.porTestId('agregar-plan').click()
+    cy.abrirEntrenamiento('fuerza-tren-superior')
+    cy.porTestId('agregar-plan').click()
+    cy.porTestId('contador-plan').should('have.text', '2')
+
+    // Una sesión de cada uno: 20 + 45 = 65 min y 225 + 185 = 410 kcal
+    cy.get('header nav').contains('Mi plan').click()
+    cy.porTestId('item-plan').should('have.length', 2)
+    cy.contains('[data-testid="item-plan"]', 'HIIT Tabata').contains('button', '✓ Registrar sesión').click()
+    cy.contains('[data-testid="item-plan"]', 'Fuerza tren superior').contains('button', '✓ Registrar sesión').click()
+    cy.porTestId('resumen-plan').should('contain', '1 h 5 min').and('contain', '410 kcal')
+    cy.porTestId('meta-semanal').should('have.text', '2 de 4 sesiones')
+
+    // Al quitar HIIT Tabata, Fuerza tren superior sigue con su sesión y los totales bajan a 45 min y 185 kcal
+    cy.get('button[aria-label="Quitar HIIT Tabata del plan"]').click()
+    cy.porTestId('item-plan').should('have.length', 1)
+    cy.contains('[data-testid="item-plan"]', 'Fuerza tren superior')
+      .find('[data-testid="sesiones-item"]').should('have.text', '1 sesión completada')
+    cy.porTestId('resumen-plan').should('contain', '45 min').and('contain', '185 kcal').and('not.contain', '410 kcal')
+    cy.porTestId('meta-semanal').should('have.text', '1 de 4 sesiones')
+    cy.porTestId('contador-plan').should('have.text', '1')
+  })
+
   it('muestra un error cuando el servidor responde 500 y se recupera al reintentar', () => {
     cy.visit('/entrenamientos')
     cy.porTestId('tarjeta-entrenamiento').should('have.length', 9)
