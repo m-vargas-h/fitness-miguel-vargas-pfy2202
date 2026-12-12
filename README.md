@@ -251,16 +251,6 @@ Criterios seguidos:
 | Agregar un caso E2E que quite un elemento y compruebe que el resto se mantiene y el total se recalcula | Prueba E2E 5: con dos entrenamientos en el plan se quita uno; el otro conserva su sesión y los totales pasan de 1 h 5 min y 410 kcal a 45 min y 185 kcal |
 | Usar el desglose de Jest para cubrir las ramas pendientes | Nuevas pruebas para los valores por defecto de los indicadores de carga, el hook `useConsulta`, los escenarios del mock, la caché y los errores de GraphQL. La cobertura de ramas sube de 94,69 % a **99,59 %** y sentencias, funciones y líneas quedan en 100 % |
 
-## Diferencias con el ejemplo de la guía
-
-| Guía | Este proyecto | Motivo |
-|------|---------------|--------|
-| Create React App con `npm start` en `http://localhost:3000` | Vite con `npm run dev` en `http://localhost:5173/fitness-miguel-vargas-pfy2202/` | El proyecto usa Vite y se publica en GitHub Pages bajo un subdirectorio |
-| ESLint configurado en `eslintConfig` de `package.json` | `eslint.config.js` | ESLint 10 usa el formato *flat config*; las reglas son las mismas |
-| `fetch` simulado con `jest.fn()` y GraphQL con `MockedProvider` | MSW para REST y GraphQL | Las instrucciones piden MSW para todas las integraciones con el backend |
-| Pruebas unitarias junto a cada componente | Carpeta `src/__tests__/` | Separa las pruebas del código de la aplicación |
-| URL completa en cada `cy.visit` | `baseUrl` en `cypress.config.js` | La dirección se define una sola vez |
-
 ## La aplicación
 
 | Ruta | Página | Datos |
