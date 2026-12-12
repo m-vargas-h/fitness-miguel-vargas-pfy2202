@@ -1,4 +1,4 @@
-import { ServerParseError } from '@apollo/client'
+import { CombinedGraphQLErrors, ServerParseError } from '@apollo/client'
 import { errorDesdeGraphql } from '../../graphql/errores'
 
 // Los errores de Apollo que vienen de una respuesta (CombinedGraphQLErrors, ServerError) se prueban con MSW
@@ -26,6 +26,14 @@ describe('errorDesdeGraphql', () => {
         expect(errorDesdeGraphql(error)).toMatchObject({
             tipo: 'formatoInvalido',
             message: 'La respuesta del servidor no es un JSON válido.',
+        })
+    })
+
+    test('un arreglo "errors" vacío usa un mensaje por defecto', () => {
+        const error = new CombinedGraphQLErrors({ errors: [] })
+        expect(errorDesdeGraphql(error)).toMatchObject({
+            tipo: 'desconocido',
+            message: 'La consulta GraphQL no pudo completarse.',
         })
     })
 })

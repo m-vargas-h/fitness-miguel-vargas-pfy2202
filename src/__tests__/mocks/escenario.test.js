@@ -22,3 +22,34 @@ describe('escenario del backend mock', () => {
         expect(Object.keys(ESCENARIOS)).toEqual(['normal', 'error500', 'sinConexion', 'lento', 'formatoInvalido'])
     })
 })
+
+// El módulo lee sessionStorage al cargarse: se vuelve a importar en aislamiento para cada caso
+describe('escenario guardado al recargar la página', () => {
+    afterEach(() => jest.restoreAllMocks())
+
+    const cargarModulo = () => {
+        let modulo
+        jest.isolateModules(() => { modulo = jest.requireActual('../../mocks/escenario') })
+        return modulo
+    }
+
+    test('recupera el escenario guardado en sessionStorage', () => {
+        sessionStorage.setItem('escenario-mock', 'lento')
+        expect(cargarModulo().obtenerEscenario()).toBe('lento')
+    })
+
+    test('un valor guardado que no es un escenario vuelve a "normal"', () => {
+        sessionStorage.setItem('escenario-mock', 'inventado')
+        expect(cargarModulo().obtenerEscenario()).toBe('normal')
+    })
+
+    test('sin acceso a sessionStorage parte en "normal" y el cambio dura en memoria', () => {
+        jest.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('Bloqueado') })
+        jest.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('Bloqueado') })
+        const { obtenerEscenario, cambiarEscenario } = cargarModulo()
+
+        expect(obtenerEscenario()).toBe('normal')
+        cambiarEscenario('error500')
+        expect(obtenerEscenario()).toBe('error500')
+    })
+})

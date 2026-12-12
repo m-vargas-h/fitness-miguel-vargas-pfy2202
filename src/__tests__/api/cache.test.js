@@ -46,6 +46,25 @@ describe('caché de la API', () => {
         expect(solicitar).toHaveBeenCalledTimes(2)
     })
 
+    test('una petición cancelada que responde tarde no borra la petición nueva de la misma ruta', async () => {
+        jest.useFakeTimers()
+        let responderPrimera
+        const primeraSolicitud = () => new Promise(resolver => { responderPrimera = resolver })
+        const segundaSolicitud = jest.fn(() => new Promise(() => {}))
+
+        // La primera petición queda sin suscriptores y se cancela; luego se pide de nuevo la ruta
+        const primera = consultar('/prueba-tardia', primeraSolicitud)
+        primera.liberar()
+        jest.runAllTimers()
+        const segunda = consultar('/prueba-tardia', segundaSolicitud)
+
+        // La primera responde igual (llegó antes de cancelarse): no debe eliminar la segunda
+        responderPrimera(['tarde'])
+        await primera.promesa
+        expect(consultar('/prueba-tardia', segundaSolicitud).promesa).toBe(segunda.promesa)
+        expect(segundaSolicitud).toHaveBeenCalledTimes(1)
+    })
+
     test('una respuesta exitosa queda guardada en caché', async () => {
         const { promesa } = consultar('/prueba-exitosa', () => Promise.resolve({ ok: true }))
         await promesa

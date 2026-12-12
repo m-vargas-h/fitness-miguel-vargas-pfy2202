@@ -153,6 +153,22 @@ describe('Errores de la API GraphQL en DetalleEntrenamiento', () => {
         expect(await screen.findByText('Este entrenamiento aún no tiene ejercicios registrados.')).toBeInTheDocument()
     })
 
+    test('si "↻ Actualizar" falla, se muestra el error de GraphQL y se puede reintentar', async () => {
+        await abrirEntrenamiento()
+        await screen.findByText('4 ejercicios')
+
+        // La consulta ya cargó; ahora el servidor GraphQL falla al actualizar
+        server.use(graphql.query('ObtenerEjercicios', () => HttpResponse.json({}, { status: 500 })))
+        await userEvent.click(screen.getByRole('button', { name: '↻ Actualizar' }))
+
+        const alerta = await screen.findByRole('alert')
+        expect(alerta).toHaveTextContent('El servidor tuvo un problema')
+
+        server.resetHandlers()
+        await userEvent.click(within(alerta).getByRole('button', { name: 'Reintentar' }))
+        expect(await screen.findByText('4 ejercicios')).toBeInTheDocument()
+    })
+
     test('un entrenamiento que GraphQL no reconoce, con el handler original (el id no existe en el mock)', async () => {
         // REST responde un entrenamiento que no está en los datos del mock: GraphQL usa su propio error NOT_FOUND
         server.use(http.get('/api/entrenamientos/:id', () => HttpResponse.json({
