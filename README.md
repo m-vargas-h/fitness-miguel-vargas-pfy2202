@@ -111,13 +111,15 @@ Las pruebas están en `cypress/e2e/fitness.cy.js`. Cada una abre la aplicación 
 |:------:|:-----------------:|:-------:|
 | <img src="docs/capturas/cypress/e2e-1-inicio.png" alt="Prueba E2E 1: inicio y categorías" width="260"> | <img src="docs/capturas/cypress/e2e-2-listado.png" alt="Prueba E2E 2: listado, filtros y orden" width="260"> | <img src="docs/capturas/cypress/e2e-3-detalle.png" alt="Prueba E2E 3: detalle con ejercicios" width="260"> |
 
-| Registrar sesiones | Quitar uno de dos | Error y reintento |
-|:------------------:|:-----------------:|:-----------------:|
-| <img src="docs/capturas/cypress/e2e-4-sesiones.png" alt="Prueba E2E 4: registrar sesiones" width="260"> | <img src="docs/capturas/cypress/e2e-5-quitar.png" alt="Prueba E2E 5: quitar un entrenamiento y recálculo" width="260"> | <img src="docs/capturas/cypress/e2e-6-error.png" alt="Prueba E2E 6: error 500 y reintento" width="260"> |
+| Registrar sesiones | Quitar uno de dos: antes | Quitar uno de dos: después |
+|:------------------:|:------------------------:|:--------------------------:|
+| <img src="docs/capturas/cypress/e2e-4-sesiones.png" alt="Prueba E2E 4: registrar sesiones" width="260"> | <img src="docs/capturas/cypress/e2e-5-quitar-antes.png" alt="Prueba E2E 5 antes de quitar: 2 entrenamientos, 1 h 5 min y 410 kcal" width="260"> | <img src="docs/capturas/cypress/e2e-5-quitar-despues.png" alt="Prueba E2E 5 después de quitar: 1 entrenamiento, 45 min y 185 kcal" width="260"> |
 
-| Recursos inexistentes |
-|:---------------------:|
-| <img src="docs/capturas/cypress/e2e-7-no-existe.png" alt="Prueba E2E 7: entrenamiento y página inexistentes" width="260"> |
+| Error y reintento | Recursos inexistentes |
+|:-----------------:|:---------------------:|
+| <img src="docs/capturas/cypress/e2e-6-error.png" alt="Prueba E2E 6: error 500 y reintento" width="260"> | <img src="docs/capturas/cypress/e2e-7-no-existe.png" alt="Prueba E2E 7: entrenamiento y página inexistentes" width="260"> |
+
+En la prueba 5 se comprueban los totales exactos antes de quitar HIIT Tabata (2 entrenamientos, 1 h 5 min y 410 kcal) y después (1 entrenamiento, 45 min y 185 kcal).
 
 ### Buenas prácticas aplicadas (guía de la semana)
 
